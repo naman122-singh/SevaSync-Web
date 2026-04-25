@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SevaSync - Smart Volunteer Coordination</title>
+    <meta name="description" content="SevaSync connects community needs with volunteers in real time.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SevaSync <span class="accent-dot">.</span></div>
+    </header>
+
+    <main class="landing-container">
+        <div class="hero-section">
+            <h1>Connect. Help. <span class="text-primary">Impact.</span></h1>
+            <p>SevaSync smartly matches community requests with the right volunteers based on skills, location, and urgency.</p>
+        </div>
+
+        <div class="auth-card">
+            <div class="tabs">
+                <button class="tab-btn active" id="login-tab">Log In</button>
+                <button class="tab-btn" id="signup-tab">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <div id="login-error" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary w-100" id="login-btn">
+                    <span class="btn-text">Log In</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required minlength="6" placeholder="At least 6 characters">
+                </div>
+                <div class="input-group">
+                    <label for="signup-role">I am a...</label>
+                    <select id="signup-role" required>
+                        <option value="volunteer">Volunteer (I want to help)</option>
+                        <option value="ngo">NGO / Local User (I need help)</option>
+                    </select>
+                </div>
+                
+                <!-- Volunteer Specific Fields (hidden by default) -->
+                <div id="volunteer-fields" class="extra-fields">
+                    <div class="input-group">
+                        <label for="signup-skills">Skills (comma separated)</label>
+                        <input type="text" id="signup-skills" placeholder="Medical, Driving, Logistics">
+                    </div>
+                </div>
+
+                <div id="signup-error" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary w-100" id="signup-btn">
+                    <span class="btn-text">Sign Up</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

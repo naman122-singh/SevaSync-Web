@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SevaSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SevaSync <span class="accent-dot">.</span></div>
+        <div class="nav-links">
+            <span style="font-weight: 600; color: var(--primary-color);">Admin Panel</span>
+            <span id="user-name"></span>
+            <button class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+            <!-- Map View of all requests -->
+            <div class="card" style="flex: 2; padding: 1rem;">
+                <h3 class="mb-2">Active Requests Map</h3>
+                <div id="admin-map" style="height: 300px; border-radius: 8px; z-index: 1;"></div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="card" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                <h3 class="mb-2">Overview</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span>Pending Requests:</span>
+                    <strong id="stat-pending">0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span>In Progress:</span>
+                    <strong id="stat-progress">0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Completed:</span>
+                    <strong id="stat-completed">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-header">
+            <h2>Incoming Requests</h2>
+            <button class="btn btn-secondary btn-sm" id="refresh-btn">Refresh Feed</button>
+        </div>
+
+        <div id="requests-list" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+            <!-- Requests will populate here -->
+        </div>
+
+        <div class="page-header" style="margin-top: 2rem;">
+            <h2>Data Collector</h2>
+        </div>
+        <div class="card mb-2" style="display: flex; gap: 1rem; align-items: flex-end;">
+            <div class="input-group" style="margin-bottom: 0;">
+                <label for="report-month">Month</label>
+                <select id="report-month">
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+            <div class="input-group" style="margin-bottom: 0;">
+                <label for="report-year">Year</label>
+                <input type="number" id="report-year" value="2026" min="2020" max="2100" style="width: 100px;">
+            </div>
+            <button class="btn btn-primary" id="download-report-btn">Download CSV Report</button>
+        </div>
+
+        <div class="page-header" style="margin-top: 2rem;">
+            <h2>Registered Volunteers</h2>
+            <button class="btn btn-secondary btn-sm" id="refresh-vol-btn">Refresh Volunteers</button>
+        </div>
+        
+        <div id="volunteers-list" class="card-grid">
+            <!-- Volunteers will populate here -->
+        </div>
+
+    </main>
+
+    <!-- Modal for Assigning Volunteer -->
+    <div id="assign-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="card" style="width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+                <h3>Assign Volunteer</h3>
+                <button id="close-modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div id="modal-req-details" class="mb-2 text-sm"></div>
+            
+            <h4>Recommended Matches</h4>
+            <p class="text-sm">Based on proximity, urgency, and skills.</p>
+            
+            <div id="matches-container" class="matches-panel">
+                <p>Finding best matches...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
