@@ -23,12 +23,6 @@ app.include_router(requests.router)
 app.include_router(users.router)
 app.include_router(admin.router)
 
-@app.get("/api")
+@app.get("/")
 def read_root():
     return {"message": "Welcome to SevaSync API"}
-
-from fastapi.staticfiles import StaticFiles
-import os
-
-frontend_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
-app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
