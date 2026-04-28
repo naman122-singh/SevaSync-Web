@@ -20,6 +20,26 @@
     </header>
 
     <main class="dashboard-container">
+        <div class="page-header" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); padding: 1.5rem; border-radius: 8px; color: #fff; margin-bottom: 2rem;">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">⭐ Impact Report <span class="badge" style="background: #fff; color: #FFA500;">GOLD</span></h2>
+            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Your community impact overview</p>
+            
+            <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+                <div>
+                    <div style="font-size: 0.9rem; text-transform: uppercase; opacity: 0.8;">Tasks Completed</div>
+                    <div id="impact-tasks" style="font-size: 2rem; font-weight: 700;">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9rem; text-transform: uppercase; opacity: 0.8;">Areas Helped</div>
+                    <div id="impact-areas" style="font-size: 2rem; font-weight: 700;">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9rem; text-transform: uppercase; opacity: 0.8;">Volunteer Hours</div>
+                    <div id="impact-hours" style="font-size: 2rem; font-weight: 700;">-</div>
+                </div>
+            </div>
+        </div>
+
         <div class="page-header">
             <h2>Submit a Request</h2>
         </div>
@@ -60,7 +80,12 @@
                     </div>
 
                     <div class="input-group">
-                        <label>Location (Click on map to set)</label>
+                        <label for="req-address">Search Address</label>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <input type="text" id="req-address" placeholder="Enter address to locate on map...">
+                            <button type="button" class="btn btn-secondary" id="search-address-btn" style="white-space: nowrap;">Find</button>
+                        </div>
+                        <label>Coordinates (Or click on map to set)</label>
                         <div style="display: flex; gap: 1rem;">
                             <input type="text" id="req-lat" placeholder="Latitude" readonly required>
                             <input type="text" id="req-lng" placeholder="Longitude" readonly required>

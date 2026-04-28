@@ -113,6 +113,10 @@ class ApiService {
         });
     }
 
+    static getNgoImpactReport() {
+        return this.request('/requests/ngo/impact-report');
+    }
+
     static async downloadMonthlyReport(year, month) {
         const url = `${API_BASE_URL}/admin/report/monthly?year=${year}&month=${month}`;
         const headers = {

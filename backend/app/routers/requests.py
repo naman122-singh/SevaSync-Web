@@ -40,6 +40,37 @@ def get_requests(
         
     return requests
 
+@router.get("/ngo/impact-report", response_model=schemas.ImpactReportResponse)
+def get_ngo_impact_report(
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    if current_user.role != models.RoleEnum.ngo:
+        raise HTTPException(status_code=403, detail="Only NGOs can access this report")
+        
+    completed_requests = db.query(models.Request).filter(
+        models.Request.creator_id == current_user.id,
+        models.Request.status == models.RequestStatusEnum.completed
+    ).all()
+    
+    tasks_completed = len(completed_requests)
+    
+    unique_areas = set()
+    total_hours = 0.0
+    
+    for req in completed_requests:
+        unique_areas.add(req.category)
+        for task in req.tasks:
+            if task.status == models.TaskStatusEnum.completed:
+                hours = (task.updated_at - task.created_at).total_seconds() / 3600.0
+                total_hours += hours
+                
+    return schemas.ImpactReportResponse(
+        tasks_completed=tasks_completed,
+        unique_areas_helped=len(unique_areas),
+        total_volunteer_hours=round(total_hours, 1)
+    )
+
 @router.get("/{request_id}", response_model=schemas.RequestResponse)
 def get_request(
     request_id: int, 

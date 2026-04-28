@@ -91,3 +91,8 @@ class RatingResponse(RatingBase):
 
     class Config:
         from_attributes = True
+
+class ImpactReportResponse(BaseModel):
+    tasks_completed: int
+    unique_areas_helped: int
+    total_volunteer_hours: float

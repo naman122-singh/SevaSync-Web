@@ -45,6 +45,48 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    // Handle Address Search
+    document.getElementById('search-address-btn').addEventListener('click', async () => {
+        const address = document.getElementById('req-address').value;
+        const errorDiv = document.getElementById('req-error');
+        if (!address) return;
+
+        try {
+            const btn = document.getElementById('search-address-btn');
+            btn.textContent = '...';
+            btn.disabled = true;
+
+            const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`);
+            const data = await response.json();
+
+            if (data && data.length > 0) {
+                const lat = parseFloat(data[0].lat);
+                const lon = parseFloat(data[0].lon);
+
+                document.getElementById('req-lat').value = lat.toFixed(6);
+                document.getElementById('req-lng').value = lon.toFixed(6);
+
+                const latlng = [lat, lon];
+                if (marker) {
+                    marker.setLatLng(latlng);
+                } else {
+                    marker = L.marker(latlng).addTo(map);
+                }
+                map.setView(latlng, 15);
+                errorDiv.textContent = '';
+            } else {
+                errorDiv.textContent = 'Address not found. Please try again or click on the map.';
+            }
+        } catch (err) {
+            errorDiv.textContent = 'Error searching address.';
+            console.error(err);
+        } finally {
+            const btn = document.getElementById('search-address-btn');
+            btn.textContent = 'Find';
+            btn.disabled = false;
+        }
+    });
+
     // Handle Form Submit
     document.getElementById('request-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -199,6 +241,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    // Impact Report
+    async function loadImpactReport() {
+        try {
+            const report = await ApiService.getNgoImpactReport();
+            document.getElementById('impact-tasks').textContent = report.tasks_completed;
+            document.getElementById('impact-areas').textContent = report.unique_areas_helped;
+            document.getElementById('impact-hours').textContent = report.total_volunteer_hours;
+        } catch (err) {
+            console.error('Failed to load impact report:', err);
+        }
+    }
+
     // Initial load
     loadRequests();
+    loadImpactReport();
 });
